@@ -7,8 +7,8 @@ on:
 env:
   REGISTRY: ghcr.io
   # Hardcoded lowercase: GHCR rejects mixed-case names and github.repository is
-  # "Kennexcorp/RagLab".
-  IMAGE_NAME: kennexcorp/raglab
+  # "sylvester-oguikpu/RagLab".
+  IMAGE_NAME: sylvester-oguikpu/raglab
 
 jobs:
   test:

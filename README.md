@@ -94,14 +94,14 @@ cross-encoder reranker, spaCy model, and NLTK data are all baked in, so the cont
 starts without downloading anything.
 
 ```bash
-docker pull ghcr.io/kennexcorp/raglab:latest
+docker pull ghcr.io/sylvester-oguikpu/raglab:latest
 
 # GUI on http://localhost:8501, with ingested data persisted to the host
 docker run --rm -p 8501:8501 \
   -v "$PWD/vector_db:/app/vector_db" \
   -v "$PWD/data:/app/data" \
   --env-file .env \
-  ghcr.io/kennexcorp/raglab:latest
+  ghcr.io/sylvester-oguikpu/raglab:latest
 ```
 
 The default command is the Streamlit GUI. Override it for the other entry points:
@@ -109,11 +109,11 @@ The default command is the Streamlit GUI. Override it for the other entry points
 ```bash
 # CLI (interactive REPL needs -it)
 docker run --rm -it -v "$PWD/vector_db:/app/vector_db" \
-  ghcr.io/kennexcorp/raglab:latest python -m raglab.rag_system --interactive
+  ghcr.io/sylvester-oguikpu/raglab:latest python -m raglab.rag_system --interactive
 
 # MCP server (stdio transport, no port)
 docker run --rm -i -v "$PWD/vector_db:/app/vector_db" \
-  ghcr.io/kennexcorp/raglab:latest python mcp_server.py
+  ghcr.io/sylvester-oguikpu/raglab:latest python mcp_server.py
 ```
 
 Mount `/app/vector_db` and `/app/data` or ingested collections are lost when the container
@@ -370,7 +370,7 @@ On pushes to `main` it also builds the Docker image as a validation step.
 ## Releasing
 
 Releases are cut by pushing a version tag. A GitHub Actions workflow runs the tests,
-publishes the multi-arch Docker image to `ghcr.io/kennexcorp/raglab`, and creates a GitHub
+publishes the multi-arch Docker image to `ghcr.io/sylvester-oguikpu/raglab`, and creates a GitHub
 Release with auto-generated notes. The repo-level [`CHANGELOG.md`](CHANGELOG.md) is
 regenerated from conventional commits with [git-cliff](https://git-cliff.org).
 
